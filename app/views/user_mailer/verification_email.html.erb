@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .code { font-size: 24px; font-weight: bold; color: #2563eb; letter-spacing: 5px; }
+      .container { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Hello, <%= @user.name %>!</h2>
+      <p>Thank you for signing up at ShopHub. To complete your registration, please enter the following verification code in the app:</p>
+      
+      <p class="code"><%= @code %></p>
+      
+      <p>If you didn't request this code, you can safely ignore this email.</p>
+      <hr>
+      <p><small>ShopHub Team</small></p>
+    </div>
+  </body>
+</html>

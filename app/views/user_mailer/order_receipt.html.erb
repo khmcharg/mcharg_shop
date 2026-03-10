@@ -1,0 +1,7 @@
+<h2>Thank you for your purchase, <%= @user_name %>!</h2>
+<p>This is a simulated purchase receipt.</p>
+<p><strong>Order ID:</strong> <%= @order.id %></p>
+<p><strong>Total Paid:</strong> $<%= @order.total_amount %></p>
+<p><strong>Shipping to:</strong> <%= @order.shipping_address %></p>
+<hr>
+<p>We'll "ship" your items soon!</p>
