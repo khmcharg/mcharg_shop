@@ -1,5 +1,6 @@
 #!/bin/bash
-# Force the system to recognize Ruby 3.4 as the primary version
-sudo ln -sf /opt/elasticbeanstalk/lib/ruby/bin/ruby /usr/bin/ruby
-sudo ln -sf /opt/elasticbeanstalk/lib/ruby/bin/bundle /usr/bin/bundle
-sudo ln -sf /opt/elasticbeanstalk/lib/ruby/bin/gem /usr/bin/gem
+# Force Ruby 3.4 to be the default system Ruby
+sudo update-alternatives --install /usr/bin/ruby ruby /opt/elasticbeanstalk/lib/ruby/bin/ruby 100
+sudo update-alternatives --install /usr/bin/bundle bundle /opt/elasticbeanstalk/lib/ruby/bin/bundle 100
+sudo update-alternatives --set ruby /opt/elasticbeanstalk/lib/ruby/bin/ruby
+sudo update-alternatives --set bundle /opt/elasticbeanstalk/lib/ruby/bin/bundle
