@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkecommerce_frontend=self.webpackChunkecommerce_frontend||[]).push([[823],{823:(e,c,n)=>{e.exports=n.p+"static/media/logo3.1f3e789b31d8ebbec6af.png"}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkecommerce_frontend=self.webpackChunkecommerce_frontend||[]).push([[993],{993:(e,c,t)=>{e.exports=t.p+"static/media/product10.6dc5bedd8e3139125c5f.jpg"}}]);

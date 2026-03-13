@@ -26,7 +26,7 @@ function App() {
     email: '', name: '', password: '', password_confirmation: '' 
   });
 
-  const API_BASE_URL = 'http://localhost:3000/api/v1';
+  const API_BASE_URL = 'http://api/v1';
 
   // --- IMAGE & DATA FETCHING ---
   const importImage = async (imageName) => {

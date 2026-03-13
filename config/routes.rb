@@ -2,6 +2,7 @@
 Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
+      
       # Authentication routes
       post '/login', to: 'auth#login'
       post '/register', to: 'auth#register'
@@ -15,8 +16,10 @@ Rails.application.routes.draw do
       # Require authentication for cart and orders
       resources :cart_items, only: [:index, :create, :update, :destroy]
       resources :orders, only: [:index, :show, :create]
+      
     end
   end
   
-  get '*path', to: 'application#index', constraints: ->(req) { !req.xhr? && req.format.html? }
+  root "application#index"
+  get "/*path", to: "application#index", format: false
 end
