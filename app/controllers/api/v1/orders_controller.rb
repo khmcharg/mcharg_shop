@@ -4,11 +4,18 @@ class Api::V1::OrdersController < ApplicationController
   skip_before_action :authenticate_user!, only: [:create]
 
   def create
-    # Find or create a guest user if not logged in
-    order_user = current_user || User.find_or_create_by!(email: params[:order][:email]) do |u|
-      u.password = SecureRandom.hex(10)
-      u.name = "Guest Customer"
-      u.verified = true 
+    # Require a logged-in user for checkout by default.
+    if current_user
+      order_user = current_user
+    elsif params.dig(:order, :email).present?
+      order_user = User.find_or_create_by!(email: params[:order][:email]) do |u|
+        u.password = SecureRandom.hex(10)
+        u.name = "Guest Customer"
+        u.verified = true
+      end
+    else
+      render json: { error: "Checkout requires login or email" }, status: :unauthorized
+      return
     end
 
     @order = order_user.orders.build(order_params)

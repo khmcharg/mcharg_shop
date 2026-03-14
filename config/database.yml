@@ -3,7 +3,9 @@ default: &default
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   host: localhost
-  username: ec2-user
+  # Use your Mac username here so it works for ALL environments locally
+  username: keithhowardmcharg 
+  password: 
 
 development:
   <<: *default
@@ -13,6 +15,8 @@ test:
   <<: *default
   database: mcharg_shop_test
 
+# This section only matters when you are actually ON the AWS server
 production:
   <<: *default
   database: mcharg_shop_production
+  username: ec2-user

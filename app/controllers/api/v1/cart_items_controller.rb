@@ -10,14 +10,20 @@ class Api::V1::CartItemsController < ApplicationController
 
   def create
     @cart_item = current_cart_scope.find_or_initialize_by(product_id: cart_item_params[:product_id])
-    
+
+    # Ensure guest_token is always present for guest cart items
+    if current_user.nil?
+      guest_token = params[:guest_token].presence || SecureRandom.uuid
+      params[:guest_token] = guest_token
+      @cart_item.guest_token = guest_token
+    end
+
     # Logic to update quantity
     if @cart_item.persisted?
       @cart_item.quantity += cart_item_params[:quantity].to_i
     else
       @cart_item.quantity = cart_item_params[:quantity]
-      # IMPORTANT: Assign the guest_token if no user is present
-      @cart_item.guest_token = params[:guest_token] if current_user.nil?
+      @cart_item.guest_token ||= params[:guest_token] if current_user.nil?
     end
     
     if @cart_item.save

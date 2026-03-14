@@ -7,6 +7,8 @@ Rails.application.routes.draw do
       post '/login', to: 'auth#login'
       post '/register', to: 'auth#register'
       post '/verify', to: 'auth#verify'
+      post 'request_code', to: 'auth#request_code'
+      post 'login_with_code', to: 'auth#login_with_code'
       get '/me', to: 'auth#me'
       
       # Skip authentication for public endpoints
