@@ -29,7 +29,7 @@ function App() {
     email: '', name: '', password: '', password_confirmation: '' 
   });
 
-  const API_BASE_URL = 'http://127.0.0.1:3000/api/v1';
+  const API_BASE_URL = 'http://54.219.160.255/api/v1';
 
   // --- IMAGE & DATA FETCHING ---
   const importImage = async (imageName) => {
